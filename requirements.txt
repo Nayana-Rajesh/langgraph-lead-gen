@@ -1,0 +1,11 @@
+langgraph
+langchain
+langchain-openai
+langchain-community
+python-dotenv
+requests
+httpx
+pandas
+openpyxl
+gspread
+oauth2client
