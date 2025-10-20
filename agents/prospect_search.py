@@ -118,4 +118,4 @@ class ProspectSearchAgent(BaseAgent):
             }
         ]
         self.log(f"Found {len(mock_leads)} leads")
-        return {"output":{"leads": mock_leads}}
+        return {"leads": mock_leads}

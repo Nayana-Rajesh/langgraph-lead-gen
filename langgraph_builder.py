@@ -97,12 +97,23 @@ class LangGraphBuilder:
         parts = ref.split('.')
         
         value = state
-        for part in parts:
+        for i, part in enumerate(parts):
             if isinstance(value, dict):
-                value = value.get(part, {})
+                # Use None as default fallback instead of {}
+                value = value.get(part, None)
+                
                 if value is None:
                     logger.warning(f"Could not resolve reference part '{part}' in '{ref}'")
-                    return None
+                    
+                    # If resolution failed at the end of the path, return a sensible default type
+                    if i == len(parts) - 1:
+                        # Heuristic: Check if the referenced field suggests a list (leads, messages, responses)
+                        if part in ['leads', 'messages', 'responses', 'ranked_leads', 'sent_status']:
+                            return [] 
+                        # Or a dictionary (config, campaign_id, scoring_criteria)
+                        return {}
+                    
+                    return None # Return None for intermediate failures
             else:
                 logger.warning(f"Expected dict but got {type(value)} for '{part}' in '{ref}'")
                 return None
